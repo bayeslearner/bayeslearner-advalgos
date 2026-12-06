@@ -148,6 +148,26 @@ have at least one visual. Aim for **one diagram every 400–600 words of prose**
   `#| eval: false` so the book builds without them.
 - Annotate non-obvious lines with end-of-line comments. Don't over-comment.
 
+## Explanation depth
+
+Every algorithm, proof sketch, equation, and code block must be accompanied by explanation that assumes the reader can *follow the steps* but cannot yet *predict* why this approach works or *reason* about its design. Specifically:
+
+- **Mathematical machinery that appears without motivation.** If a proof uses a potential function, explain what it captures physically and why that quantity decreases. If an algorithm uses randomisation, explain what adversarial input it defeats and what the deterministic alternative would cost.
+- **Algorithmic choices that aren't obvious.** Why augmenting paths and not greedy? Why this particular relaxation? Why amortised analysis here and not worst-case? Connect each structural choice to the *failure mode of the simpler alternative*.
+- **Parameter and threshold decisions.** Why ε = 1/n²? Why the branching factor is 2 and not 3? Why this particular hash family? Link each constant to the property it guarantees and what breaks at other values.
+- **Mental models.** Build the reader's intuition for *how the algorithm thinks*. Flows as electrical circuits. LP duality as a game between prover and adversary. Hashing as dimension reduction. Competitive analysis as a bet against an oracle. The reader should be able to predict algorithmic behaviour on inputs the lecture never shows.
+- **Cause and effect.** When a step transforms the state, say *what invariant is maintained and why*. "Decreasing the key re-heapifies upward because the heap property can only be violated between a node and its parent, never its children."
+
+This is not a separate section — it's woven into the body alongside proofs and pseudocode. The test: would a grad student pause and ask "why this way?" If yes, explain *in place*. If no, move on.
+
+What does NOT qualify — skip these:
+
+- Loop counters, obvious initialisations, standard data structure operations
+- Anything already proved or explained earlier in the chapter (reference it)
+- Re-stating a theorem you just proved
+- Standard asymptotic arguments the audience already knows (e.g., "summing a geometric series gives O(n)")
+- Trivial pseudocode lines like "return result" or "increment counter"
+
 ## Length
 - Target: **3 500–5 500 words** of prose, plus code and diagrams. A 75-minute
   lecture should compress, not expand.
